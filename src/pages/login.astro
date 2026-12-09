@@ -13,7 +13,7 @@ const claiming = !!claim;
 const googleClientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID;
 ---
 
-<Layout title="Sign in — CV Review">
+<Layout title="Sign in — CV Review" noindex>
   {googleClientId && !sent && <script is:inline src="https://accounts.google.com/gsi/client" async defer></script>}
   <main class="mx-auto max-w-md px-6 py-16">
     <div class="card p-8">

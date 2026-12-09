@@ -6,9 +6,38 @@ const user = Astro.locals.user;
 const remaining = user ? await getRemainingForUser(user.id) : null;
 const googleClientId = import.meta.env.PUBLIC_GOOGLE_CLIENT_ID;
 const showOneTap = !user && !!googleClientId;
+
+const faqs = [
+  { q: 'Is the CV review really free?', a: 'Yes. You can run one free review a day without creating an account. Signing in is also free and unlocks the exact bullets, words and snippets behind each issue.' },
+  { q: 'What does the review check?', a: 'It gives an overall score plus three category scores: content, sections and ATS essentials. It points to specific problems such as bullets without numbers, repeated verbs, spelling slips and missing sections.' },
+  { q: 'Which file formats can I upload?', a: 'PDF or DOCX, up to 10MB.' },
+  { q: 'How long does a review take?', a: 'Usually 10 to 25 seconds.' },
+  { q: 'What happens to my CV after the review?', a: 'Your report is stored for 7 days so you can come back to it, then it is deleted automatically.' },
+];
+const schema = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "CV Review Portal",
+    url: "https://www.cvshyne.com/",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    description: "Free AI CV review that scores content, sections and ATS readiness and lists the specific fixes.",
+    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
 ---
 
-<Layout title="CV Review Portal — Free AI-powered review in seconds">
+<Layout
+  title="Free AI CV Review in 30 Seconds — CV Review Portal"
+  description="Upload your CV (PDF or DOCX) for a free AI review: an overall score, content, sections and ATS scores, and the exact bullets and words to fix. No sign-up needed."
+  schema={schema}
+>
   {showOneTap && <script is:inline src="https://accounts.google.com/gsi/client" async defer></script>}
   {showOneTap && (
     <div
@@ -106,6 +135,22 @@ const showOneTap = !user && !!googleClientId;
           </div>
           <h3 class="font-display text-base font-semibold text-ink mb-1">Honest, calibrated</h3>
           <p class="text-sm text-ink/60">Calibrated against CVs that get past recruiters at top firms — not a feel-good auto-reply.</p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="mt-14" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="font-display text-2xl md:text-3xl font-semibold text-ink mb-6 text-center">Frequently asked questions</h2>
+        <div class="space-y-3">
+          {faqs.map((f) => (
+            <details class="card p-5 group">
+              <summary class="cursor-pointer font-medium text-ink list-none flex justify-between items-center gap-4">
+                {f.q}
+                <span class="text-ink/40 transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="mt-3 text-sm text-ink/70">{f.a}</p>
+            </details>
+          ))}
         </div>
       </section>
     </div>

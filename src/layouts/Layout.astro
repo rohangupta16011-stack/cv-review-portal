@@ -1,8 +1,20 @@
 ---
 interface Props {
   title?: string;
+  description?: string;
+  /** Keep private or utility pages (login, account, personal reports) out of search results. */
+  noindex?: boolean;
+  /** JSON-LD objects to embed for this page. */
+  schema?: Record<string, unknown>[];
 }
-const { title = "CV Review Portal" } = Astro.props;
+const SITE_URL = "https://www.cvshyne.com";
+const {
+  title = "CV Review Portal",
+  description = "Free AI CV review: upload a PDF or DOCX and get a scored diagnosis of content, sections and ATS readiness in about 30 seconds.",
+  noindex = false,
+  schema = [],
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).toString();
 const user = Astro.locals.user;
 ---
 
@@ -11,7 +23,17 @@ const user = Astro.locals.user;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Get an instant, AI-powered review of your CV." />
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CV Review Portal" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
