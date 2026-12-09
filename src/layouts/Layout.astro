@@ -9,7 +9,7 @@ interface Props {
 }
 const SITE_URL = "https://www.cvshyne.com";
 const {
-  title = "CV Review Portal",
+  title = "CV Shyne",
   description = "Free AI CV review: upload a PDF or DOCX and get a scored diagnosis of content, sections and ATS readiness in about 30 seconds.",
   noindex = false,
   schema = [],
@@ -26,14 +26,14 @@ const user = Astro.locals.user;
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="CV Review Portal" />
+    <meta property="og:site_name" content="CV Shyne" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${SITE_URL}/og-card.png`} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="CV Review Portal: a senior recruiter's read on your CV in 30 seconds" />
+    <meta property="og:image:alt" content="CV Shyne: a senior recruiter's read on your CV in 30 seconds" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${SITE_URL}/og-card.png`} />
     <meta name="twitter:title" content={title} />
@@ -52,7 +52,7 @@ const user = Astro.locals.user;
       <div class="mx-auto max-w-5xl px-6 py-3.5 flex items-center justify-between">
         <a href="/" class="flex items-center gap-2 group">
           <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-teal-600 text-white font-display font-semibold transition group-hover:scale-105">cv</span>
-          <span class="font-display text-lg font-semibold text-ink">Review</span>
+          <span class="font-display text-lg font-semibold text-ink">Shyne</span>
         </a>
         <nav class="flex items-center gap-2 text-sm">
           {user ? (
