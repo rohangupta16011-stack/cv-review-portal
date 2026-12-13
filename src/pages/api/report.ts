@@ -14,6 +14,28 @@ export const prerender = false;
 export const maxDuration = 60;
 
 const MAX_BYTES = 10 * 1024 * 1024;
+
+// Partner sites that embed the upload widget and call this endpoint from the
+// browser (anonymous only: no cookies cross-site, so the per-IP quota applies).
+const ALLOWED_ORIGINS = new Set([
+  "https://everlearningpm.in",
+  "https://www.everlearningpm.in",
+]);
+
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get("origin");
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return {};
+  return {
+    "Access-Control-Allow-Origin": origin,
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    Vary: "Origin",
+  };
+}
+
+export const OPTIONS: APIRoute = ({ request }) =>
+  new Response(null, { status: 204, headers: corsHeaders(request) });
 const STATUS_SCORE: Record<CheckStatus, number> = { pass: 100, warn: 65, fail: 30 };
 
 function clientIp(request: Request): string {
@@ -32,6 +54,8 @@ function categoryScore(checks: Check[]): number {
 }
 
 export const POST: APIRoute = async ({ request, locals }) => {
+  const cors = corsHeaders(request);
+  const json = (data: unknown, status = 200) => jsonResponse(data, status, cors);
   const user = locals.user;
   const ip = clientIp(request);
   const refundQuota = () =>
@@ -124,9 +148,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 };
 
-function json(data: unknown, status = 200) {
+function jsonResponse(data: unknown, status: number, extra: Record<string, string>) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...extra },
   });
 }
